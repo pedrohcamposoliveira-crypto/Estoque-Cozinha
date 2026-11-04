@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\usuario;
+use App\Models\UsuarioToken;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
@@ -117,6 +119,55 @@ class usuarioController extends Controller
         } catch (\Throwable $th) {
             return response()->json([
                 'message' => 'Erro ao deletar usuário!',
+                'erro' => 's',
+                'msg_erro' => $th->getMessage(),
+            ], 500);
+        }
+    }
+
+    public function login(Request $request)
+    {
+        $request->validate([
+            'email' => 'required',
+            'senha' => 'required',
+        ]);
+
+        $usuario = usuario::where('email', '=', $request->input('email'))->first();
+        if ($usuario) {
+
+            if (Hash::check($request->senha, $usuario->senha)) {
+                $usuario_token = new UsuarioToken;
+                $usuario_token->usuario_id = $usuario->id;
+                $usuario_token->token = Hash::make($usuario->id.$usuario->email.Carbon::now());
+                $usuario_token->valido_ate = Carbon::now()->addDays(7);
+                $usuario_token->save();
+
+                return response()->json(['message' => 'Login realizado com sucesso!', 'erro' => 'n', 'token' => $usuario_token->token], 200);
+
+            } else {
+                return response()->json(['message' => 'Usuário ou senha incorretos!', 'erro' => 's'], 200);
+            }
+
+        } else {
+            return response()->json(['message' => 'Email não encontrado!', 'erro' => 's'], 200);
+        }
+
+    }
+
+    public function logout(Request $request)
+    {
+        $request->validate([
+            'id' => 'required|integer|exists:usuario_token,id',
+        ]);
+
+        try {
+            $usuario_token = UsuarioToken::find($request->input('id'));
+            $usuario_token->delete();
+
+            return response()->json(['message' => 'Logout realizado com sucesso!', 'erro' => 'n'], 200);
+        } catch (\Throwable $th) {
+            return response()->json([
+                'message' => 'Erro ao realizar logout!',
                 'erro' => 's',
                 'msg_erro' => $th->getMessage(),
             ], 500);

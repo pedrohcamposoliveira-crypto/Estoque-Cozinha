@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdminController;
 use App\Http\Controllers\categoriaController;
 use App\Http\Controllers\fornecedorController;
 use App\Http\Controllers\GestaoUsuarioController;
@@ -7,6 +8,8 @@ use App\Http\Controllers\HistoricoMovimentacaoController;
 use App\Http\Controllers\produtoController;
 use App\Http\Controllers\RetiradaProdutoController;
 use App\Http\Controllers\usuarioController;
+use App\Http\Middleware\AdminApiMiddleware;
+use App\Http\Middleware\LoginApiMiddleware;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -18,8 +21,8 @@ Route::post('/cadastro_usuario', [usuarioController::class, 'cadastro_usuario'])
 Route::get('/ver_usuario', [usuarioController::class, 'ver_usuario']);
 Route::get('/listar_usuarios', [usuarioController::class, 'listar_usuarios']);
 Route::get('/listar_usuarios_simples', [usuarioController::class, 'listar_usuarios_simples']);
-Route::put('/alterar_usuario', [usuarioController::class, 'alterar_usuario']);
-Route::delete('/deletar_usuario', [usuarioController::class, 'deletar_usuario']);
+Route::put('/alterar_usuario', [usuarioController::class, 'alterar_usuario'])->middleware(LoginApiMiddleware::class);
+Route::delete('/deletar_usuario', [usuarioController::class, 'deletar_usuario'])->middleware(LoginApiMiddleware::class);
 
 Route::post('/cadastro_fornecedor', [fornecedorController::class, 'cadastro_fornecedor']);
 Route::get('/ver_fornecedor', [fornecedorController::class, 'ver_fornecedor']);
@@ -48,3 +51,15 @@ Route::apiResource('gestao-usuarios', GestaoUsuarioController::class)
     ->parameters(['gestao-usuarios' => 'gestaoUsuario']);
 Route::apiResource('retiradas-produtos', RetiradaProdutoController::class)
     ->parameters(['retiradas-produtos' => 'retiradaProduto']);
+
+Route::post('/login_usuario', [usuarioController::class, 'login']);
+Route::delete('/logout_usuario', [usuarioController::class, 'logout'])->middleware(LoginApiMiddleware::class);
+
+Route::post('/cadastro_admin', [AdminController::class, 'cadastro_usuario']);
+Route::get('/ver_admin', [AdminController::class, 'ver_usuario']);
+Route::get('/listar_admins', [AdminController::class, 'listar_usuarios']);
+Route::get('/listar_admins_simples', [AdminController::class, 'listar_usuarios_simples']);
+Route::put('/alterar_admin', [AdminController::class, 'alterar_usuario'])->middleware(AdminApiMiddleware::class);
+Route::delete('/deletar_admin', [AdminController::class, 'deletar_usuario'])->middleware(AdminApiMiddleware::class);
+Route::post('/login_admin', [AdminController::class, 'login']);
+Route::delete('/logout_admin', [AdminController::class, 'logout'])->middleware(AdminApiMiddleware::class);
