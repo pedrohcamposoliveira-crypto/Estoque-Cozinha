@@ -9,6 +9,7 @@ use App\Http\Controllers\MeusuarioController;
 use App\Http\Controllers\produtoController;
 use App\Http\Controllers\RetiradaProdutoController;
 use App\Http\Controllers\usuarioController;
+use App\Http\middleware\LogadoMiddleware;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -32,3 +33,5 @@ Route::get('/gestao-usuario', [GestaoUsuarioController::class, 'gestao_usuario']
 Route::get('/meu-usuario', [MeusuarioController::class, 'meu_usuario'])->name('tela_meu_usuario');
 
 Route::get('/cadastro-usuario', [cadastro_usuarioController::class, 'cadastro_usuario'])->name('tela_cadastro_usuario');
+
+Route::get('/login', [LoginController::class, 'mostrarlogin'])->name('tela_login');

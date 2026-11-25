@@ -61,5 +61,5 @@ Route::get('/listar_admins', [AdminController::class, 'listar_usuarios']);
 Route::get('/listar_admins_simples', [AdminController::class, 'listar_usuarios_simples']);
 Route::put('/alterar_admin', [AdminController::class, 'alterar_usuario'])->middleware(AdminApiMiddleware::class);
 Route::delete('/deletar_admin', [AdminController::class, 'deletar_usuario'])->middleware(AdminApiMiddleware::class);
-Route::post('/login_admin', [AdminController::class, 'login']);
+Route::post('/login_admin', [AdminController::class, 'login'])->middleware(AdminApiMiddleware::class);
 Route::delete('/logout_admin', [AdminController::class, 'logout'])->middleware(AdminApiMiddleware::class);
