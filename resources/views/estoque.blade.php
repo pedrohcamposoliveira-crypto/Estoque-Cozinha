@@ -3,6 +3,8 @@
 @section('title', 'estoque')
 
 @section('content')
+
+
     <header class="estoque-navbar">
         <button class="sidebar-open-button" type="button" aria-label="Abrir menu" aria-controls="estoque-sidebar"
             aria-expanded="false" data-sidebar-open>
@@ -152,18 +154,24 @@
             <table class="table table table-hover">
                 <thead>
                     <tr>
-                        <th scope="col">id</th>
                         <th scope="col">Produto</th>
-                        <th scope="col">Fornecimento</th>
-                        <th scope="col">Qtd.Minima</th>
-                        <th scope="col">Categoria</th>
-                        <th scope="col">Fornecedor</th>
-                        <th scope="col">Validade</th>
+                        <th scope="col">QTD Atual</th>
+                        <th scope="col">QTD Mínima</th>
                         <th scope="col">Ações</th>
                     </tr>
                 </thead>
-            
+            <tbody>
+                @foreach ($dados as $d)
+                    <tr>
+                        <td>{{ $d->nome_produto }}</td>
+                        <td>{{ $d->quantidade_atual }}</td>
+                        <td>{{ $d->quantidade_minima }}</td>
+                        <td>{{ $d->data_ultima_atualização }}</td>    
+                    </tr>
+                @endforeach
+            </tbody>
             </table>
+
         </div>
     </div>
 @endsection

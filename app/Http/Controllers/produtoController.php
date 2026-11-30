@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\estoque;
 use App\Models\produto;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class produtoController extends Controller
 {
@@ -23,8 +25,10 @@ class produtoController extends Controller
             'Quantidade_minima' => 'required|integer|min:0',
             'Data_fornecimento' => 'required|date',
             'data_validade' => 'required|date',
-            'descricao' => 'required|string',
+            'descricao' => 'nullable|string',
         ]);
+
+        $dados['descricao'] ??= '';
 
         $dados['Data_fornecimento'] = \DateTime::createFromFormat(
             '!d-m-Y',
@@ -35,7 +39,18 @@ class produtoController extends Controller
             $dados['data_validade'],
         )->format('Y-m-d');
 
-        $produto = produto::create($dados);
+        $produto = DB::transaction(function () use ($dados) {
+            $produto = produto::create($dados);
+
+            estoque::create([
+                'produto_id' => $produto->id,
+                'quantidade_atual' => $dados['Quantidade_entrando'],
+                'quantidade_minima' => $dados['Quantidade_minima'],
+                'data_ultima_atualização' => now(),
+            ]);
+
+            return $produto;
+        });
 
         return response()->json(['produto' => $produto, 'erro' => 'n'], 201);
     }

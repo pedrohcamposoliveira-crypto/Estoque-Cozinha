@@ -51,18 +51,15 @@
                                     placeholder="Confirme sua senha" autocomplete="new-password">
                             </div>
 
-                            <div class="col-12 col-sm-10 col-md-8 mx-auto">
-                                <label for="cargo-usuario" class="form-label small fw-semibold">Cargo</label>
-                                <select id="cargo-usuario" class="form-select">
-                                    <option value="" selected>Escolha o cargo</option>
-                                </select>
-                            </div>
-
                             <div class="col-12 col-sm-10 col-md-8 mx-auto pt-2">
-                                <button class="btn btn-danger w-100 fw-semibold py-3" type="button"
+                                <button id="cadastrar-usuario" class="btn btn-danger w-100 fw-semibold py-3" type="button"
                                     style="background-color: #E40520; border-color: #E40520;">
                                     Cadastrar funcionário <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
                                 </button>
+                            </div>
+
+                            <div class="col-12 text-center">
+                                <a href="{{ route('tela_cadastro_admin') }}">Cadastrar como administrador</a>
                             </div>
                         </div>
                     </div>
@@ -70,4 +67,5 @@
             </section>
         </div>
     </main>
+    @vite('resources/js/Funcionario.js')
 @endsection

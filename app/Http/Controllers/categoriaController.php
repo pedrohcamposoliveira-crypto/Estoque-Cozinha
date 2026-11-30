@@ -4,9 +4,15 @@ namespace App\Http\Controllers;
 
 use App\Models\categoria;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class categoriaController extends Controller
 {
+    public function mostrarCadastro(): View
+    {
+        return view('cadastro_categoria');
+    }
+
     public function salvar_categoria(Request $request)
     {
         $dados = $request->validate([

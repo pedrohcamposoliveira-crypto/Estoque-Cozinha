@@ -92,13 +92,14 @@
                         </div>
 
                         <div class="d-flex justify-content-center mt-5">
-                            <a class="btn btn-danger fw-semibold py-3 px-5" href="{{ route('tela_estoque') }}" style="background-color: #E40520; border-color: #E40520; border-radius: 25px; font-size: 18px;">
+                            <button id="cadastrar-fornecedor" class="btn btn-danger fw-semibold py-3 px-5" type="button" style="background-color: #E40520; border-color: #E40520; border-radius: 25px; font-size: 18px;">
                                 Cadastrar fornecedor <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
-                            </a>
+                            </button>
                         </div>
                     </div>
                 </div>
             </section>
         </div>
     </main>
+    @vite('resources/js/cadastro_fornecedor.js')
 @endsection

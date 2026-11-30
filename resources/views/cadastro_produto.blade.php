@@ -78,6 +78,10 @@
                                         <select id="categoria-produto" class="form-select">
                                             <option value="" selected>Escolha a categoria</option>
                                         </select>
+                                        <a class="btn btn-outline-danger btn-sm mt-2"
+                                            href="{{ route('tela_cadastro_categoria') }}">
+                                            <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Cadastrar categoria
+                                        </a>
                                     </div>
                                 </div>
                             </div>
@@ -95,9 +99,9 @@
                                         <div class="input-group">
                                             <input id="fornecimento-dia" class="form-control text-center px-1" type="text"
                                                 inputmode="numeric" maxlength="2" placeholder="DD" aria-label="Dia do fornecimento">
-                                            <input class="form-control text-center px-1" type="text" inputmode="numeric"
+                                            <input id="fornecimento-mes" class="form-control text-center px-1" type="text" inputmode="numeric"
                                                 maxlength="2" placeholder="MM" aria-label="Mes do fornecimento">
-                                            <input class="form-control text-center px-1" type="text" inputmode="numeric"
+                                            <input id="fornecimento-ano" class="form-control text-center px-1" type="text" inputmode="numeric"
                                                 maxlength="4" placeholder="YYYY" aria-label="Ano do fornecimento">
                                         </div>
                                     </div>
@@ -107,9 +111,9 @@
                                         <div class="input-group">
                                             <input id="validade-dia" class="form-control text-center px-1" type="text"
                                                 inputmode="numeric" maxlength="2" placeholder="DD" aria-label="Dia da validade">
-                                            <input class="form-control text-center px-1" type="text" inputmode="numeric"
+                                            <input id="validade-mes" class="form-control text-center px-1" type="text" inputmode="numeric"
                                                 maxlength="2" placeholder="MM" aria-label="Mes da validade">
-                                            <input class="form-control text-center px-1" type="text" inputmode="numeric"
+                                            <input id="validade-ano" class="form-control text-center px-1" type="text" inputmode="numeric"
                                                 maxlength="4" placeholder="YYYY" aria-label="Ano da validade">
                                         </div>
                                     </div>
@@ -140,13 +144,14 @@
                         </div>
 
                         <div class="d-flex justify-content-center mt-5">
-                            <a class="btn btn-danger fw-semibold py-3 px-5" href="{{ route('tela_estoque') }}" style="background-color: #E40520; border-color: #E40520; border-radius: 25px; font-size: 18px;">
+                            <button id="cadastrar-produto" class="btn btn-danger fw-semibold py-3 px-5" type="button" style="background-color: #E40520; border-color: #E40520; border-radius: 25px; font-size: 18px;">
                                 Cadastrar produto <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
-                            </a>
+                            </button>
                         </div>
                     </div>
                 </div>
             </section>
         </div>
     </main>
+    @vite('resources/js/cadastro_produto.js')
 @endsection

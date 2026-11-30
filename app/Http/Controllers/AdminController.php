@@ -5,12 +5,42 @@ namespace App\Http\Controllers;
 use App\Models\Admin;
 use App\Models\AdminToken;
 use Carbon\Carbon;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\View\View;
 
 class AdminController extends Controller
 {
+    public function cadastro(): View
+    {
+        return view('cadastro_admin');
+    }
+
+    public function salvarCadastro(Request $request): RedirectResponse
+    {
+        $dados = $request->validate([
+            'nome' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'string', 'email', 'max:255', 'unique:admin,email'],
+            'senha' => ['required', 'string', 'min:8', 'confirmed'],
+            'cpf' => ['required', 'string', 'max:14', 'unique:admin,cpf'],
+            'NIF' => ['required', 'string', 'unique:admin,NIF'],
+        ]);
+
+        Admin::create([
+            'nome' => $dados['nome'],
+            'email' => $dados['email'],
+            'senha' => Hash::make($dados['senha']),
+            'cpf' => $dados['cpf'],
+            'NIF' => $dados['NIF'],
+        ]);
+
+        return redirect()
+            ->route('tela_cadastro_admin')
+            ->with('sucesso', 'Administrador cadastrado com sucesso.');
+    }
+
     public function cadastro_usuario(Request $request)
     {
         $dadosJson = json_decode($request->getContent(), true);

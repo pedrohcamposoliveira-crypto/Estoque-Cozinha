@@ -4,9 +4,15 @@ namespace App\Http\Controllers;
 
 use App\Models\fornecedor;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class fornecedorController extends Controller
 {
+    public function mostrarCadastro(): View
+    {
+        return view('cadastro_fornecedor');
+    }
+
     public function cadastro_fornecedor(Request $request)
     {
         $dados = $request->validate([

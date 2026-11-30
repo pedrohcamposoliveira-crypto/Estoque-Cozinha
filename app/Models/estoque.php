@@ -12,9 +12,7 @@ class estoque extends Model
         'produto_id',
         'quantidade_atual',
         'quantidade_minima',
-        'data_ultima_atualização'
+        'data_ultima_atualização',
 
-
-
-    ]
+    ];
 }
