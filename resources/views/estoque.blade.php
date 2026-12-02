@@ -183,6 +183,9 @@
                                 style="max-width: 100px; max-height: 100px;">
                         @endif
                         
+                    <td>
+                        <a onclick="deletarProduto({{ $d->id }})" class="btn btn-danger btn-sm">Excluir</a>
+                    </td>
                 @endforeach
             </tbody>
             </table>
