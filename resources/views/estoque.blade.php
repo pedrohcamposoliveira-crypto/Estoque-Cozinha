@@ -154,20 +154,35 @@
             <table class="table table table-hover">
                 <thead>
                     <tr>
-                        <th scope="col">Produto</th>
-                        <th scope="col">QTD Atual</th>
-                        <th scope="col">QTD Mínima</th>
-                        <th scope="col">Ações</th>
+                        <th scope="col">Categoria</th>
+                        <th scope="col">Fornecedor</th>
+                        <th scope="col">Nome</th>
+                        <th scope="col">Numero da Nota</th>
+                        <th scope="col">Quantidade Entrando</th>
+                        <th scope="col">Quantidade Minima</th>
+                        <th scope="col">Data de Validade</th>
+                        <th scope="col">Data de Fornecimento</th>
+                        <th scope="col">Descrição</th>
                     </tr>
                 </thead>
             <tbody>
                 @foreach ($dados as $d)
                     <tr>
+                        <td>{{ $d->categoria_id }}</td>
+                        <td>{{ $d->fornecedor_id }}</td>
                         <td>{{ $d->nome_produto }}</td>
-                        <td>{{ $d->quantidade_atual }}</td>
+                        <td>{{ $d->numero_nota }}</td>
+                        <td>{{ $d->quantidade_entrando }}</td>
                         <td>{{ $d->quantidade_minima }}</td>
-                        <td>{{ $d->data_ultima_atualização }}</td>    
+                        <td>{{ $d->data_validade }}</td>
+                        <td>{{ $d->data_fornecimento }}</td>
+                        <td>{{ $d->descricao }}</td>
                     </tr>
+                        @if (isset($d['imagem']))
+                            <img src="{{ Storage::url($d['imagem']) }}" alt="Imagem"
+                                style="max-width: 100px; max-height: 100px;">
+                        @endif
+                        
                 @endforeach
             </tbody>
             </table>

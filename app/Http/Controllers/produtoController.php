@@ -26,6 +26,8 @@ class produtoController extends Controller
             'Data_fornecimento' => 'required|date',
             'data_validade' => 'required|date',
             'descricao' => 'nullable|string',
+            'imagem' => 'nullable|image|max:1000000000',
+
         ]);
 
         $dados['descricao'] ??= '';
